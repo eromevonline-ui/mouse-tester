@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mouse Tester Online Tool Guide for Accurate Mouse Testing</title>
+<meta name="description" content="Complete mouse tester guide — check clicks, scroll, cursor tracking, double-click and CPS in real time. Learn how mouse testing tools work and why they matter for gaming and office use.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0f17;
+  --bg-deep:#06090f;
+  --panel:#121826;
+  --violet:#7c5cff;
+  --violet-bright:#9d83ff;
+  --teal:#1fd1c6;
+  --lime:#a3e635;
+  --accent:#22e3a0;
+  --paper:#f5f7fb;
+  --ink:#0f1420;
+  --muted:#5a6478;
+  --line:rgba(124,92,255,.22);
+  --shadow:0 26px 60px -24px rgba(5,9,18,.65);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);line-height:1.8;overflow-x:hidden}
+a{color:inherit}
+
+/* HEADER one line */
+.site-header{position:sticky;top:0;z-index:100;background:linear-gradient(95deg,var(--bg-deep),var(--bg) 55%,var(--panel));border-bottom:2px solid var(--violet);box-shadow:0 8px 30px rgba(5,9,18,.5)}
+.header-inner{width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 5vw;flex-wrap:nowrap}
+.brand{display:flex;align-items:center;gap:12px;white-space:nowrap;text-decoration:none}
+.brand-badge{width:44px;height:44px;border-radius:12px;flex-shrink:0;background:linear-gradient(135deg,var(--violet),var(--teal));display:grid;place-items:center;color:#fff;font-size:22px;box-shadow:0 6px 18px rgba(124,92,255,.5)}
+.brand-name{font-family:'Space Grotesk';font-weight:700;letter-spacing:.5px;color:#fff;font-size:clamp(18px,2.4vw,24px);line-height:1}
+.brand-name span{background:linear-gradient(90deg,var(--teal),var(--violet-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.header-nav{display:flex;align-items:center;gap:26px;white-space:nowrap}
+.header-nav a{color:#d6dcea;text-decoration:none;font-weight:500;font-size:15px;opacity:.85;transition:.25s}
+.header-nav a:hover{opacity:1;color:var(--teal)}
+.header-cta{background:linear-gradient(90deg,var(--violet),var(--teal));color:#fff!important;padding:9px 22px;border-radius:10px;font-weight:600;opacity:1!important;box-shadow:0 6px 18px rgba(124,92,255,.4)}
+.header-cta:hover{transform:translateY(-2px)}
+@media(max-width:880px){.header-nav{display:none}}
+
+/* HERO */
+.hero{position:relative;color:#fff;background:radial-gradient(110% 90% at 15% 5%,rgba(124,92,255,.22),transparent 50%),radial-gradient(90% 90% at 90% 95%,rgba(31,209,198,.18),transparent 50%),linear-gradient(160deg,var(--bg) 0%,var(--bg-deep) 100%);padding:clamp(64px,9vw,128px) 5vw clamp(72px,10vw,140px);overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.05) 1px,transparent 1px);background-size:26px 26px;opacity:.5}
+.hero-inner{position:relative;max-width:1000px;margin:0 auto;text-align:center}
+.hero-tag{display:inline-block;background:rgba(31,209,198,.12);border:1px solid var(--line);color:var(--teal);padding:7px 20px;border-radius:40px;font-size:14px;font-weight:600;letter-spacing:1px;margin-bottom:26px}
+.hero h1{font-family:'Space Grotesk';font-weight:700;font-size:clamp(32px,5.6vw,68px);line-height:1.08;letter-spacing:-.5px;margin-bottom:24px}
+.hero h1 .hl{background:linear-gradient(90deg,var(--teal),var(--violet-bright));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{font-size:clamp(16px,2vw,19px);font-weight:300;max-width:800px;margin:0 auto 18px;color:rgba(214,220,234,.92)}
+.scroll-cue{margin-top:38px;display:inline-flex;align-items:center;gap:10px;color:var(--teal);font-weight:600;font-size:15px;text-decoration:none}
+.scroll-cue .dot{width:11px;height:11px;border-radius:50%;background:var(--teal);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.7);opacity:.4}}
+
+/* links */
+.brand-link{color:var(--teal);font-weight:700;text-decoration:none;border-bottom:2px solid var(--teal);transition:.25s}
+.brand-link:hover{color:#fff;border-color:#fff}
+
+/* BODY */
+.body-wrap{width:100%}
+.section{max-width:1060px;margin:0 auto;padding:clamp(48px,6.5vw,84px) 5vw}
+.section-tag{display:inline-block;color:var(--violet);font-weight:700;letter-spacing:2px;font-size:13px;text-transform:uppercase;margin-bottom:12px;font-family:'Space Grotesk'}
+.section h2{font-family:'Space Grotesk';font-weight:700;font-size:clamp(24px,3.8vw,40px);line-height:1.18;color:var(--ink);margin-bottom:18px;letter-spacing:-.3px}
+.section h2::after{content:"";display:block;width:70px;height:5px;border-radius:3px;background:linear-gradient(90deg,var(--violet),var(--teal));margin-top:14px}
+.section p{font-size:clamp(16px,1.7vw,18px);color:#33405a;margin-bottom:18px}
+.lead{font-size:clamp(17px,1.9vw,20px)!important;font-weight:400}
+.alt{background:linear-gradient(180deg,#eaeef6,#f5f7fb)}
+
+/* table */
+.table-wrap{width:100%;overflow-x:auto;border-radius:18px;box-shadow:var(--shadow);margin:14px 0 6px}
+table.tt{width:100%;border-collapse:collapse;background:#fff;min-width:640px;font-size:15.5px}
+table.tt thead th{background:linear-gradient(95deg,var(--bg),var(--panel));color:var(--teal);font-family:'Space Grotesk';font-weight:600;text-align:left;padding:16px 20px;letter-spacing:.3px}
+table.tt tbody td{padding:15px 20px;border-bottom:1px solid #e6eaf2;vertical-align:top}
+table.tt tbody tr:nth-child(even){background:#f7f9fd}
+table.tt tbody tr:hover{background:#f0ecff;transition:.2s}
+table.tt tbody td:first-child{font-weight:700;color:var(--ink)}
+
+/* feature cards */
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin:26px 0}
+.fcard{background:#fff;border:1px solid #e2e7f1;border-radius:16px;padding:24px 22px;box-shadow:0 12px 30px -22px rgba(5,9,18,.4);transition:.3s}
+.fcard:hover{transform:translateY(-6px);border-color:var(--violet)}
+.fcard .ic{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--violet),var(--teal));display:grid;place-items:center;font-size:24px;margin-bottom:14px}
+.fcard h3{font-family:'Space Grotesk';font-weight:600;font-size:18px;color:var(--ink);margin-bottom:6px}
+.fcard p{font-size:14.5px;color:var(--muted);margin:0}
+
+/* test list */
+.test-list{list-style:none;display:grid;gap:12px;margin:24px 0}
+.test-list li{display:flex;gap:15px;align-items:center;background:#fff;border-radius:13px;padding:16px 22px;border-left:5px solid var(--teal);box-shadow:0 10px 24px -20px rgba(5,9,18,.4);transition:.25s}
+.test-list li:hover{transform:translateX(6px)}
+.test-list .ic{font-size:20px;flex-shrink:0;width:42px;height:42px;border-radius:11px;background:linear-gradient(135deg,var(--teal),var(--violet));display:grid;place-items:center}
+.test-list span.txt{color:var(--ink);font-size:16px;font-weight:500}
+
+/* highlight CTA */
+.mid-cta{background:linear-gradient(110deg,var(--bg-deep),var(--violet) 65%,var(--teal));border-radius:22px;padding:clamp(34px,5vw,50px);text-align:center;color:#fff;box-shadow:var(--shadow);margin:16px 0;position:relative;overflow:hidden}
+.mid-cta::before{content:"🖱️";position:absolute;right:-20px;top:-25px;font-size:140px;opacity:.1}
+.mid-cta h3{font-family:'Space Grotesk';font-weight:700;font-size:clamp(21px,3vw,30px);margin-bottom:12px;position:relative}
+.mid-cta p{color:rgba(255,255,255,.92);max-width:620px;margin:0 auto 22px;font-size:16.5px;position:relative}
+.mid-cta .gold-btn{display:inline-block;background:#fff;color:var(--violet);padding:14px 34px;border-radius:11px;font-weight:700;font-size:16.5px;text-decoration:none;box-shadow:0 12px 28px rgba(0,0,0,.25);transition:.3s;position:relative}
+.mid-cta .gold-btn:hover{transform:translateY(-3px) scale(1.03);color:var(--bg)}
+
+/* FOOTER */
+.site-footer{background:linear-gradient(180deg,var(--bg),var(--bg-deep));color:rgba(214,220,234,.85);padding:clamp(46px,6vw,70px) 5vw 30px;border-top:3px solid var(--violet)}
+.footer-inner{max-width:1060px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+.footer-brand .brand-name{margin-bottom:14px;display:inline-block}
+.footer-brand p{font-size:15px;font-weight:300;max-width:320px;color:rgba(214,220,234,.7)}
+.footer-col h4{color:var(--teal);font-family:'Space Grotesk';font-weight:600;margin-bottom:16px;font-size:17px}
+.footer-col a{display:block;color:rgba(214,220,234,.78);text-decoration:none;margin-bottom:10px;font-size:15px;transition:.2s}
+.footer-col a:hover{color:var(--teal);padding-left:5px}
+.social-row{display:flex;gap:14px;margin-top:18px}
+.social-row a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(214,220,234,.08);border:1px solid rgba(124,92,255,.25);transition:.3s}
+.social-row a:hover{background:linear-gradient(135deg,var(--violet),var(--teal));transform:translateY(-4px)}
+.social-row a:hover svg{fill:#fff}
+.social-row svg{width:21px;height:21px;fill:#d6dcea}
+.footer-bottom{max-width:1060px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(124,92,255,.2);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:14px;color:rgba(214,220,234,.6)}
+@media(max-width:760px){.footer-inner{grid-template-columns:1fr;gap:32px}}
+</style>
+</head>
+<body>
+
+<!-- HEADER one line -->
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#top" class="brand">
+      <span class="brand-badge">🖱️</span>
+      <span class="brand-name">Mouse<span>Tester</span></span>
+    </a>
+    <nav class="header-nav">
+      <a href="#what">What It Is</a>
+      <a href="#features">Features</a>
+      <a href="#tests">Tests</a>
+      <a href="#gaming">Gaming</a>
+      <a href="https://mousetesters.com/" class="header-cta">Test My Mouse</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO / INTRO (link here) -->
+<section class="hero" id="top">
+  <div class="hero-inner">
+    <span class="hero-tag">★ REAL-TIME MOUSE DIAGNOSTICS ★</span>
+    <h1>Mouse Tester Online Tool Guide<br><span class="hl">for Accurate Mouse Testing</span></h1>
+    <p class="lead">
+      A <a href="https://mousetesters.com/" class="brand-link">mouse tester</a> is an online or software-based
+      tool that helps users check how well their computer mouse is working. In today's digital world, a mouse is
+      one of the most important input devices for gaming, office work, graphic designing, and everyday browsing.
+      Even a small issue like lag, double-click error, or scroll malfunction can affect productivity and gaming performance.
+    </p>
+    <p>
+      That's why mouse testing tools have become very popular. They allow users to quickly identify problems
+      without installing heavy software. Whether you are a gamer or a normal user, a mouse tester helps you
+      understand the accuracy, speed, and responsiveness of your device in real time.
+    </p>
+    <a href="#what" class="scroll-cue"><span class="dot"></span> Explore the full guide</a>
+  </div>
+</section>
+
+<div class="body-wrap">
+
+  <!-- WHAT -->
+  <section class="section" id="what">
+    <span class="section-tag">Basics</span>
+    <h2>What is a Mouse Tester?</h2>
+    <p class="lead">
+      A mouse tester is a web-based utility that checks different functions of a computer mouse. It works directly
+      in the browser and provides real-time feedback about mouse performance. Users can test clicks, movement,
+      scrolling, and responsiveness instantly.
+    </p>
+    <p>
+      Unlike traditional troubleshooting methods, a mouse tester does not require technical knowledge. It simply
+      detects input signals and displays results in a visual format. This makes it very useful for beginners as well
+      as advanced users who want to ensure their device is working properly.
+    </p>
+  </section>
+
+  <!-- WHY -->
+  <section class="section alt">
+    <span class="section-tag">Why It Matters</span>
+    <h2>Why Mouse Testing is Important</h2>
+    <p>
+      A computer mouse may look simple, but it performs many complex actions. Over time, its internal switches and
+      sensors can wear out. This can lead to issues such as delayed clicks, unresponsive buttons, or inaccurate
+      movement tracking.
+    </p>
+    <p>
+      Mouse testing helps in identifying these issues early. Gamers especially rely on fast and accurate mouse
+      responses, where even milliseconds matter. For office users, a faulty mouse can slow down workflow and reduce
+      efficiency.
+    </p>
+    <p>
+      By regularly checking mouse performance, users can decide whether they need cleaning, repair, or replacement.
+    </p>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section" id="features">
+    <span class="section-tag">Features</span>
+    <h2>Key Features of a Mouse Tester Tool</h2>
+    <p>
+      A good mouse tester provides multiple features that help analyze device performance in detail. These features
+      are designed to cover every important aspect of mouse functionality.
+    </p>
+    <div class="card-grid">
+      <div class="fcard"><div class="ic">🖱️</div><h3>Click Detection</h3><p>Detects left and right clicks instantly with visual feedback.</p></div>
+      <div class="fcard"><div class="ic">⚡</div><h3>Double-Click Speed</h3><p>Measures double-click timing to catch unwanted repeats.</p></div>
+      <div class="fcard"><div class="ic">🔄</div><h3>Scroll Test</h3><p>Tests scroll wheel movement in both directions.</p></div>
+      <div class="fcard"><div class="ic">🎯</div><h3>Cursor Tracking</h3><p>Tracks movement across the screen for smooth tracking.</p></div>
+      <div class="fcard"><div class="ic">📈</div><h3>CPS Measurement</h3><p>Click-per-second testing for competitive gamers.</p></div>
+      <div class="fcard"><div class="ic">⏱️</div><h3>Latency Testing</h3><p>Measures response time for precision performance.</p></div>
+    </div>
+  </section>
+
+  <!-- TABLE -->
+  <section class="section alt">
+    <span class="section-tag">Diagnostics</span>
+    <h2>Common Mouse Issues and Testing Results</h2>
+    <p>This quick reference maps common problems to their likely causes, what a tester shows, and how to fix them.</p>
+    <div class="table-wrap">
+      <table class="tt">
+        <thead>
+          <tr><th>Problem Type</th><th>Possible Cause</th><th>Mouse Tester Result</th><th>Solution Suggestion</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Double Click Issue</td><td>Worn-out switch</td><td>Multiple clicks detected</td><td>Replace or repair switch</td></tr>
+          <tr><td>Scroll Not Working</td><td>Dust in scroll wheel</td><td>No scroll response</td><td>Clean the mouse wheel</td></tr>
+          <tr><td>Cursor Lag</td><td>Sensor or surface issue</td><td>Delayed movement tracking</td><td>Change mouse pad/surface</td></tr>
+          <tr><td>Click Delay</td><td>Hardware aging</td><td>Slow response time</td><td>Upgrade mouse</td></tr>
+          <tr><td>No Response</td><td>Connection failure</td><td>No input detected</td><td>Check USB/Bluetooth</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <span class="section-tag">How It Works</span>
+    <h2>How Mouse Tester Works</h2>
+    <p>
+      Mouse tester tools work by capturing input signals from the mouse and displaying them in real time on the
+      screen. When a user clicks a button or moves the mouse, the browser detects the signal and records it instantly.
+    </p>
+    <p>
+      The tool then converts these signals into visual feedback such as highlights, counters, or movement tracking
+      lines. This allows users to clearly see how their mouse is performing under different conditions.
+    </p>
+    <p>
+      Since everything happens inside the browser, no installation or setup is required. This makes it fast,
+      lightweight, and accessible from any device.
+    </p>
+
+    <!-- highlight CTA -->
+    <div class="mid-cta">
+      <h3>Ready to check your mouse right now?</h3>
+      <p>Run a free, instant browser-based diagnostic — test clicks, scroll, tracking, and click speed in seconds, no install needed.</p>
+      <a href="https://mousetesters.com/" class="gold-btn">Launch Mouse Tester →</a>
+    </div>
+  </section>
+
+  <!-- BENEFITS -->
+  <section class="section alt">
+    <span class="section-tag">Benefits</span>
+    <h2>Benefits of Using Mouse Tester Tools</h2>
+    <p>
+      Using a mouse tester provides several advantages for both casual and professional users. One of the biggest
+      benefits is instant diagnosis. Instead of guessing what is wrong with the mouse, users get immediate results.
+    </p>
+    <p>
+      Another benefit is cost saving. Many people replace their mouse without checking if it can be fixed. A tester
+      helps determine whether the issue is minor or serious.
+    </p>
+    <p>
+      Gamers benefit the most because they can test click speed, accuracy, and response time. This helps them optimize
+      their gaming performance and ensure competitive advantage.
+    </p>
+    <p>
+      Office workers also benefit by maintaining smooth workflow without interruptions caused by hardware issues.
+    </p>
+  </section>
+
+  <!-- TESTS LIST -->
+  <section class="section" id="tests">
+    <span class="section-tag">Test Types</span>
+    <h2>Common Mouse Tests You Can Perform</h2>
+    <p>
+      A mouse tester usually includes multiple types of tests that help evaluate different functions of the device.
+      These tests include:
+    </p>
+    <ul class="test-list">
+      <li><span class="ic">👆</span><span class="txt">Left click response test to check primary button accuracy</span></li>
+      <li><span class="ic">👉</span><span class="txt">Right click test to ensure secondary button functionality</span></li>
+      <li><span class="ic">⚡</span><span class="txt">Double click test to detect unwanted repeated clicks</span></li>
+      <li><span class="ic">🔄</span><span class="txt">Scroll wheel test for vertical navigation performance</span></li>
+      <li><span class="ic">🎯</span><span class="txt">Cursor movement test for tracking smoothness</span></li>
+      <li><span class="ic">🖐️</span><span class="txt">Drag and drop test for gaming and design tasks</span></li>
+      <li><span class="ic">📈</span><span class="txt">Click speed test for measuring CPS performance</span></li>
+    </ul>
+    <p>
+      Each of these tests helps in identifying specific performance issues and ensures that the mouse is working at
+      its full potential.
+    </p>
+  </section>
+
+  <!-- GAMING -->
+  <section class="section alt" id="gaming">
+    <span class="section-tag">Gaming</span>
+    <h2>Mouse Tester for Gaming Performance</h2>
+    <p>
+      Gaming requires high precision and speed. A small delay in mouse response can affect gameplay significantly.
+      That is why gamers frequently use mouse testers to evaluate their devices.
+    </p>
+    <p>
+      These tools help in checking click speed, movement accuracy, and response time. Competitive players often test
+      their mouse before tournaments or ranked matches to ensure optimal performance.
+    </p>
+    <p>
+      A high-quality mouse tester can also help gamers decide whether their current mouse meets professional gaming
+      standards or needs an upgrade.
+    </p>
+  </section>
+
+  <!-- COMPATIBILITY -->
+  <section class="section">
+    <span class="section-tag">Compatibility</span>
+    <h2>Mobile and Desktop Compatibility</h2>
+    <p>
+      Most modern mouse testers are designed to work on both desktop and laptop systems. Some advanced versions even
+      support tablets with external mouse connections.
+    </p>
+    <p>
+      Since they are browser-based, they work on multiple operating systems such as Windows, macOS, and Linux. This
+      makes them highly flexible and widely accessible.
+    </p>
+  </section>
+
+  <!-- FUTURE -->
+  <section class="section alt">
+    <span class="section-tag">The Future</span>
+    <h2>Future of Mouse Testing Tools</h2>
+    <p>
+      With advancements in technology, mouse testers are becoming more advanced. Future tools may include AI-based
+      diagnostics, predictive failure detection, and real-time hardware optimization suggestions.
+    </p>
+    <p>
+      These improvements will help users maintain better device performance and reduce hardware failure risks.
+      Integration with gaming platforms and productivity software is also expected in the future.
+    </p>
+  </section>
+
+  <!-- CONCLUSION -->
+  <section class="section">
+    <span class="section-tag">Conclusion</span>
+    <h2>Conclusion</h2>
+    <p class="lead">
+      A mouse tester is a simple yet powerful tool that helps users understand the condition of their mouse in real
+      time. It provides accurate feedback about clicks, movement, scrolling, and responsiveness without requiring any
+      installation.
+    </p>
+    <p>
+      Whether you are a gamer, student, designer, or office worker, using a mouse tester ensures that your device
+      performs smoothly and efficiently. Regular testing can help detect early issues, improve performance, and extend
+      the lifespan of your mouse.
+    </p>
+    <p>
+      In today's fast-paced digital environment, where precision and speed matter more than ever, a mouse tester
+      becomes an essential tool for every computer user.
+    </p>
+  </section>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-name">Mouse<span>Tester</span></span>
+      <p>Your real-time mouse diagnostics hub — test clicks, scroll, tracking, and click speed instantly in any browser.</p>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.99 3.66 9.13 8.44 9.88v-6.99H7.9V12h2.54V9.8c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56V12h2.78l-.44 2.89h-2.34v6.99C18.34 21.13 22 16.99 22 12z"/></svg></a>
+        <a href="#" aria-label="Twitter"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 00-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 00.5 6.2C0 8.08 0 12 0 12s0 3.92.5 5.8a3.02 3.02 0 002.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 002.12-2.14C24 15.92 24 12 24 12s0-3.92-.5-5.8zM9.6 15.6V8.4l6.27 3.6z"/></svg></a>
+        <a href="#" aria-label="Discord"><svg viewBox="0 0 24 24"><path d="M20.317 4.369a19.79 19.79 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.444.864-.608 1.249a18.27 18.27 0 00-5.487 0 12.6 12.6 0 00-.617-1.25.077.077 0 00-.079-.036A19.74 19.74 0 003.677 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 00.031.057 19.9 19.9 0 005.993 3.03.078.078 0 00.084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 00-.041-.106 13.1 13.1 0 01-1.872-.892.077.077 0 01-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 01.077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 01.078.009c.12.099.245.198.372.292a.077.077 0 01-.006.127 12.3 12.3 0 01-1.873.891.077.077 0 00-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 00.084.029 19.84 19.84 0 006.002-3.03.077.077 0 00.032-.056c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 00-.031-.029zM8.02 15.331c-1.182 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <a href="#what">What It Is</a>
+      <a href="#features">Features</a>
+      <a href="#tests">Test Types</a>
+      <a href="#gaming">Gaming</a>
+    </div>
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <a href="https://mousetesters.com/">Online Mouse Tester</a>
+      <a href="#features">Diagnostics Guide</a>
+      <a href="#gaming">For Gamers</a>
+      <a href="#what">How It Works</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 MouseTester — All rights reserved.</span>
+    <span>Accurate, instant, browser-based mouse testing.</span>
+  </div>
+</footer>
+
+</body>
+</html>
